@@ -46,8 +46,6 @@ fun EditSiswaScreen(
             },
             modifier = Modifier
                 .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .fillMaxWidth()
         )
     }
 }
