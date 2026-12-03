@@ -6,5 +6,13 @@ class EditViewModel(savedStateHandle: SavedStateHandle,
     var uiStateSiswa by mutableStateof( UIStateSiswa())
         private set
 
+    private val idSiswa: Int = checkNotNull(savedStatehandle[DestinasiDetail.itemidArg])
+    init {
+        viewModelScope.launch {
+            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                .toUiStateSiswa(true)
+        }
+    }
 
+    
 }
