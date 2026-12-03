@@ -30,10 +30,15 @@ class EditViewModel(savedStateHandle: SavedStateHandle,
 
     suspend fun editSatuSiswa(){
         if (validasiInput(uiStateSiswa.detailSiswa)){
-            vall call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
                 idSiswa,
                 uiStateSiswa.detailSiswa.toDataSiswa()
             )
+            if (call.isSuccessful){
+                println("Update Sukses : ${call.message()}")
+            }else{
+                println("Update Error ; ${call.errorBody()}")
+            }
         }
     }
 }
