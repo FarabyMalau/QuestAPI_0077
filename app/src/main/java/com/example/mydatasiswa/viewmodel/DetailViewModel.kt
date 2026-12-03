@@ -44,6 +44,8 @@ class DetailViewModel(
                 StatusUIDetail.Error
             } catch (e: HttpException) {
                 StatusUIDetail.Error
+            } catch (e: Exception) {
+                StatusUIDetail.Error
             }
         }
     }
