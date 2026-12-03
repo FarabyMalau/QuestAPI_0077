@@ -38,17 +38,21 @@ import com.example.mydatasiswa.R
 import com.example.mydatasiswa.modeldata.DataSiswa
 import com.example.mydatasiswa.uicontroller.route.DestinasiHome
 import com.example.mydatasiswa.viewmodel.HomeViewModel
-import com.example.mydatasiswa.viewmodel.PenyediaViewModel
 import com.example.mydatasiswa.viewmodel.StatusUiSiswa
+import com.example.mydatasiswa.viewmodel.provider.PenyediaViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
+    // edit 1.1: tambahkan parameter navigateToItemEntry
     navigateToItemEntry: () -> Unit,
+    // edit 2.4: tambahkan parameter navigateToItemUpdate
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
-    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
@@ -61,7 +65,7 @@ fun HomeScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = navigateToItemEntry,
-                shape = MaterialTheme.shapes.small,
+                shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
             ) {
                 Icon(
@@ -72,7 +76,8 @@ fun HomeScreen(
         }
     ) { innerPadding ->
         HomeBody(
-            itemSiswa = viewModel.listSiswa,
+            statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::loadSiswa,
             modifier = Modifier
                 .padding(innerPadding)
@@ -83,25 +88,26 @@ fun HomeScreen(
 
 @Composable
 fun HomeBody(
-    itemSiswa: StatusUiSiswa,
+    statusUiSiswa: StatusUiSiswa,
+    // edit 2.3: tambahkan parameter onSiswaClick
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
-    onSiswaClick: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
-        when (itemSiswa) {
-            is StatusUiSiswa.Loading -> LoadingScreen(modifier = Modifier.fillMaxSize())
+        when (statusUiSiswa) {
+            is StatusUiSiswa.Loading -> LoadingScreen()
+            // edit 2.5: tambahkan event click
             is StatusUiSiswa.Success -> DaftarSiswa(
-                itemSiswa = itemSiswa.siswa,
-                onSiswaClick = { onSiswaClick(it.id) },
-                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_small))
+                itemSiswa = statusUiSiswa.siswa,
+                onSiswaClick = { onSiswaClick(it.id) }
             )
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction = retryAction,
-                modifier = Modifier.fillMaxSize()
+                modifier = modifier.fillMaxSize()
             )
         }
     }
@@ -133,23 +139,25 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
+    // edit 2.1: tambahkan parameter onSiswaClick
     onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier) {
-        items(items = itemSiswa, key = { it.id }) { siswa ->
-            DataSiswaCard(
-                siswa = siswa,
+        items(items = itemSiswa, key = { it.id }) { person ->
+            ItemSiswa(
+                siswa = person,
                 modifier = Modifier
                     .padding(dimensionResource(id = R.dimen.padding_small))
-                    .clickable { onSiswaClick(siswa) }
+                    // edit 2.2: jadikan ItemSiswa menjadi clickable()
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
 }
 
 @Composable
-fun DataSiswaCard(
+fun ItemSiswa(
     siswa: DataSiswa,
     modifier: Modifier = Modifier
 ) {
