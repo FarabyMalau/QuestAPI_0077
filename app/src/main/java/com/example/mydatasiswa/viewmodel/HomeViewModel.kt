@@ -31,8 +31,16 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
             listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: IOException) {
+                println("HomeViewModel IOException: ${e.message}")
+                e.printStackTrace()
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
+                println("HomeViewModel HttpException: ${e.message} code: ${e.code()}")
+                e.printStackTrace()
+                StatusUiSiswa.Error
+            } catch (e: Exception) {
+                println("HomeViewModel Exception: ${e.javaClass.simpleName} - ${e.message}")
+                e.printStackTrace()
                 StatusUiSiswa.Error
             }
         }
