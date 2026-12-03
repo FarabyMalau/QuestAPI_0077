@@ -80,6 +80,7 @@ fun DetailSiswaScreen(
         val coroutineScope = rememberCoroutineScope()
         BodyDetailDataSiswa(
             statusUIDetail = viewModel.statusUIDetail,
+            onRetry = { viewModel.getSatuSiswa() },
             onDelete = {
                 coroutineScope.launch {
                     viewModel.hapusSatuSiswa()
@@ -96,6 +97,7 @@ fun DetailSiswaScreen(
 @Composable
 private fun BodyDetailDataSiswa(
     statusUIDetail: StatusUIDetail,
+    onRetry: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -111,7 +113,7 @@ private fun BodyDetailDataSiswa(
                 siswa = statusUIDetail.satusiswa,
                 modifier = Modifier.fillMaxWidth()
             )
-            is StatusUIDetail.Error -> ErrorScreen(retryAction = {})
+            is StatusUIDetail.Error -> ErrorScreen(retryAction = onRetry)
         }
 
         OutlinedButton(
