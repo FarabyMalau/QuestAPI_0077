@@ -11,9 +11,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mydatasiswa.R
+import com.example.mydatasiswa.uicontroller.route.DestinasiEdit
 import com.example.mydatasiswa.viewmodel.EditViewModel
-import com.example.mydatasiswa.viewmodel.PenyediaViewModel
+import com.example.mydatasiswa.viewmodel.provider.PenyediaViewModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -27,7 +27,7 @@ fun EditSiswaScreen(
     Scaffold(
         topBar = {
             SiswaTopAppBar(
-                title = stringResource(R.string.edit_siswa),
+                title = stringResource(DestinasiEdit.titleRes),
                 canNavigateBack = true,
                 navigateUp = onNavigateUp
             )
@@ -46,6 +46,8 @@ fun EditSiswaScreen(
             },
             modifier = Modifier
                 .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
         )
     }
 }
