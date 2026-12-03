@@ -34,8 +34,6 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
                 StatusUiSiswa.Error
-            } catch (e: Exception) {
-                StatusUiSiswa.Error
             }
         }
     }
