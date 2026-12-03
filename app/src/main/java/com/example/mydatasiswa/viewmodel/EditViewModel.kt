@@ -52,9 +52,9 @@ class EditViewModel(
                 uiStateSiswa.detailSiswa.toDataSiswa()
             )
             if (call.isSuccessful) {
-                println("Update Sukses : ${call.message()}")
+                println("Update Sukses: ${call.message()}")
             } else {
-                println("Update Error : ${call.errorBody()}")
+                println("Update Error: ${call.errorBody()}")
             }
         }
     }
