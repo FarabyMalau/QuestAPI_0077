@@ -28,7 +28,6 @@ class DetailViewModel(
 
     var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
-
     init {
         getSatuSiswa()
     }
@@ -44,5 +43,10 @@ class DetailViewModel(
                 StatusUIDetail.Error
             }
         }
+    }
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
     }
 }
