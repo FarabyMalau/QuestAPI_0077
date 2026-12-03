@@ -27,8 +27,12 @@ class EditViewModel(
 
     init {
         viewModelScope.launch {
-            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
-                .toUiStateSiswa(true)
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUiStateSiswa(true)
+            } catch (e: Exception) {
+                println("EditViewModel init error: ${e.message}")
+            }
         }
     }
 
