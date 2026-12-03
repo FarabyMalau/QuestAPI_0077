@@ -1,5 +1,6 @@
 package com.example.mydatasiswa.viewmodel
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -47,13 +48,13 @@ class DetailViewModel(
         }
     }
 
+    @SuppressLint("SuspiciousIndentation")
     suspend fun hapusSatuSiswa() {
         val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
-
         if (resp.isSuccessful) {
-            println("Sukses hapus Data : ${resp.message()}")
+            println("Sukses Hapus Data ${resp.message()}")
         } else {
-            println("Gagal Hapus Data : ${resp.errorBody()}")
+            println("Gagal Hapus Data ${resp.errorBody()}")
         }
     }
 }
