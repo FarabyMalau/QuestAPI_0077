@@ -21,8 +21,14 @@ class JaringanRepositoryDataSiswa(
     override suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.postSiswa(dataSiswa)
 
-    override suspend fun getSatuSiswa(id: Int): DataSiswa =
-        serviceApiSiswa.getSatuSiswa(id)
+    override suspend fun getSatuSiswa(id: Int): DataSiswa {
+        return try {
+            serviceApiSiswa.getSatuSiswa(id)
+        } catch (e: Exception) {
+            println("getSatuSiswa direct API call failed ($e), falling back to getDataSiswa()")
+            serviceApiSiswa.getSiswa().first { it.id == id }
+        }
+    }
 
     override suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.editSatuSiswa(id, dataSiswa)
