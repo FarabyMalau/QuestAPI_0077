@@ -28,5 +28,12 @@ class EditViewModel(savedStateHandle: SavedStateHandle,
         }
     }
 
-
+    suspend fun editSatuSiswa(){
+        if (validasiInput(uiStateSiswa.detailSiswa)){
+            vall call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
+        }
+    }
 }
